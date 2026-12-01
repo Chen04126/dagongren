@@ -1,0 +1,853 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>DBIT · 打工人发疯人格测试</title>
+<meta name="description" content="20 道题，照出你打工至今的人格残骸。纯属娱乐，无科学依据。">
+<link rel="preconnect" href="https://miaoda.feishu.cn">
+<link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=Noto+Serif+SC:wght@400;600;900&family=Noto+Sans+SC:wght@300;400;500;700&display=swap">
+<style>
+*,*::before,*::after{box-sizing:border-box}
+html,body{margin:0;padding:0}
+:root{
+  --paper:#F3EEE3;
+  --card:#FCFAF4;
+  --ink:#1B1916;
+  --ink2:#57514A;
+  --ink3:#918779;
+  --line:#DCD3C1;
+  --red:#C2452E;
+  --red-soft:#F6E3DC;
+  --green:#3D5B4C;
+  --shadow:3px 3px 0 rgba(27,25,22,.09);
+  --serif:"Noto Serif SC","Songti SC","Source Han Serif SC",serif;
+  --sans:"Noto Sans SC","PingFang SC","Microsoft YaHei",system-ui,sans-serif;
+}
+body{
+  font-family:var(--sans);
+  color:var(--ink);
+  background-color:var(--paper);
+  background-image:
+    radial-gradient(900px 520px at 8% -12%, rgba(194,69,46,.06), transparent 62%),
+    radial-gradient(760px 520px at 98% 104%, rgba(61,91,76,.07), transparent 60%),
+    repeating-linear-gradient(0deg, rgba(27,25,22,.026) 0 1px, transparent 1px 4px);
+  min-height:100vh;
+  padding-bottom:76px;
+  -webkit-font-smoothing:antialiased;
+  overflow-x:hidden;
+}
+button{font-family:inherit}
+.wrap{max-width:640px;margin:0 auto;padding:20px 22px 0}
+.screen{animation:fade .5s ease both}
+.hidden{display:none!important}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+
+/* ===== 顶栏 ===== */
+.topbar{
+  max-width:640px;margin:0 auto;padding:16px 22px 0;
+  display:flex;align-items:baseline;gap:10px;
+}
+.brand{font-family:var(--serif);font-weight:900;font-size:13px;letter-spacing:.2em}
+.brand-sub{font-size:11px;letter-spacing:.14em;color:var(--ink3)}
+
+/* ===== 封面 ===== */
+.issue{
+  display:flex;justify-content:space-between;align-items:center;
+  font-size:10.5px;letter-spacing:.18em;color:var(--ink3);
+  border-bottom:1px solid var(--line);padding-bottom:8px;
+}
+.cover{position:relative;padding-top:6px}
+.hero{
+  font-family:var(--serif);
+  font-weight:900;
+  font-size:clamp(72px,22vw,132px);
+  line-height:.86;
+  letter-spacing:.03em;
+  margin:26px 0 6px;
+  text-shadow:5px 5px 0 rgba(194,69,46,.24);
+  position:relative;z-index:2;
+}
+.hero-sub{
+  font-family:var(--serif);
+  font-weight:600;
+  font-size:clamp(23px,7vw,32px);
+  letter-spacing:.05em;
+  line-height:1.3;
+  margin:0 0 4px;
+  position:relative;z-index:2;
+}
+.mirror-line{
+  display:flex;align-items:center;gap:12px;
+  font-size:12.5px;letter-spacing:.22em;color:var(--red);
+  margin:16px 0 0;position:relative;z-index:2;
+}
+.mirror-line::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,rgba(194,69,46,.5),transparent)}
+.hero-desc{
+  font-size:14px;line-height:1.9;color:var(--ink2);
+  margin:22px 0 0;max-width:34em;
+}
+.ring{
+  position:absolute;top:14px;right:-56px;
+  width:200px;height:200px;border-radius:50%;
+  border:1px dashed rgba(194,69,46,.4);
+  z-index:1;pointer-events:none;
+}
+.ring::after{
+  content:"";position:absolute;inset:16px;border-radius:50%;
+  border:1px solid rgba(61,91,76,.22);
+}
+.ring-tag{
+  position:absolute;top:52px;right:-6px;z-index:3;
+  font-size:10px;letter-spacing:.2em;color:var(--ink3);transform:rotate(-8deg);
+}
+.meta{
+  display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;
+  font-size:12px;color:var(--ink3);letter-spacing:.04em;
+  margin:26px 0 0;
+}
+.meta b{color:var(--ink);font-weight:700}
+.dot{opacity:.5}
+.start-btn{
+  display:flex;align-items:center;justify-content:center;gap:12px;
+  width:100%;margin:16px 0 0;padding:19px;
+  background:var(--ink);color:#F7F3EA;
+  border:1.5px solid var(--ink);border-radius:3px;
+  font-size:17px;font-weight:700;letter-spacing:.1em;
+  box-shadow:5px 5px 0 rgba(194,69,46,.78);
+  cursor:pointer;transition:transform .16s ease,box-shadow .16s ease;
+}
+.start-btn:hover{transform:translate(-1px,-1px);box-shadow:6px 6px 0 rgba(194,69,46,.78)}
+.start-btn:active{transform:translate(3px,3px);box-shadow:2px 2px 0 rgba(194,69,46,.78)}
+.start-btn span{font-size:20px;line-height:1}
+.sub-hint{
+  font-size:12px;color:var(--ink3);text-align:center;margin:14px 0 0;letter-spacing:.03em;
+}
+.seal{
+  display:inline-block;margin:26px 0 0;
+  padding:6px 9px;border:2px solid rgba(194,69,46,.82);border-radius:2px;
+  color:rgba(194,69,46,.92);font-size:11.5px;font-weight:700;
+  letter-spacing:.24em;transform:rotate(-7deg);
+}
+.cover-foot{
+  display:flex;justify-content:space-between;align-items:flex-end;
+  border-top:1px dashed var(--line);margin-top:30px;padding-top:12px;
+  font-size:10.5px;letter-spacing:.14em;color:var(--ink3);
+}
+
+/* ===== 答题 ===== */
+.quiz-head{
+  display:flex;align-items:center;gap:12px;
+  padding-top:4px;margin-bottom:30px;
+}
+.back{
+  width:32px;height:32px;flex:none;display:grid;place-items:center;
+  border:1px solid var(--line);border-radius:50%;
+  background:transparent;color:var(--ink2);font-size:15px;
+  cursor:pointer;transition:.15s;
+}
+.back:hover{border-color:var(--ink);color:var(--ink)}
+.back:disabled{opacity:.28;cursor:default}
+.progress{flex:1;height:3px;background:#DED5C3;position:relative;overflow:hidden;border-radius:99px}
+.progress i{position:absolute;left:0;top:0;bottom:0;width:0;background:var(--red);transition:width .38s cubic-bezier(.4,0,.2,1)}
+.counter{font-size:11.5px;letter-spacing:.1em;color:var(--ink3);font-variant-numeric:tabular-nums}
+.qnum{
+  font-family:var(--serif);font-weight:900;font-size:13px;letter-spacing:.24em;
+  color:var(--red);
+}
+.qtext{
+  font-family:var(--serif);font-weight:600;
+  font-size:clamp(21px,5.4vw,29px);line-height:1.5;
+  margin:12px 0 28px;letter-spacing:.01em;
+}
+.opts{display:grid;gap:12px}
+.opt{
+  display:flex;gap:13px;align-items:flex-start;
+  width:100%;text-align:left;
+  padding:16px 16px 17px;
+  background:var(--card);
+  border:1px solid var(--line);border-radius:3px;
+  font-size:15.5px;line-height:1.6;color:var(--ink);
+  cursor:pointer;
+  box-shadow:2px 2px 0 rgba(27,25,22,.05);
+  transition:transform .14s ease,box-shadow .14s ease,border-color .14s ease,background .14s ease;
+}
+.opt:hover{transform:translateY(-2px);border-color:#C6BBA6;box-shadow:3px 5px 0 rgba(27,25,22,.10)}
+.opt:active{transform:translateY(1px);box-shadow:1px 1px 0 rgba(27,25,22,.10)}
+.opt .k{
+  flex:none;width:25px;height:25px;border:1px solid var(--line);border-radius:50%;
+  display:grid;place-items:center;font-size:12px;font-weight:700;color:var(--ink3);
+  margin-top:1px;transition:.14s;
+}
+.opt.is-pick{background:#FBF2EE;border-color:var(--red);box-shadow:3px 3px 0 rgba(194,69,46,.25)}
+.opt.is-pick .k{background:var(--red);border-color:var(--red);color:#fff}
+.q-note{margin:24px 0 0;font-size:11.5px;color:var(--ink3);letter-spacing:.04em}
+
+/* ===== 过渡 ===== */
+.loading{
+  position:fixed;inset:0;z-index:80;
+  background:#181613;color:#EFE9DC;
+  display:grid;place-items:center;text-align:center;
+}
+.load-inner{padding:0 30px}
+.load-ring{
+  width:54px;height:54px;margin:0 auto 24px;border-radius:50%;
+  border:1px solid rgba(239,233,220,.22);
+  border-top-color:#C2452E;
+  animation:spin 1s linear infinite;
+}
+@keyframes spin{to{transform:rotate(360deg)}}
+.load-text{font-size:13px;letter-spacing:.16em;color:rgba(239,233,220,.82)}
+.load-sub{font-size:11px;letter-spacing:.1em;color:rgba(239,233,220,.4);margin-top:12px}
+
+/* ===== 结果 ===== */
+.res-head{display:flex;justify-content:space-between;align-items:flex-end;border-bottom:1px solid var(--line);padding-bottom:9px}
+.res-label{font-size:11px;letter-spacing:.2em;color:var(--red);font-weight:700}
+.res-no{font-size:10.5px;letter-spacing:.14em;color:var(--ink3);font-variant-numeric:tabular-nums}
+.mirror{
+  width:min(62vw,232px);aspect-ratio:1;border-radius:50%;
+  margin:26px auto 22px;position:relative;
+  display:grid;place-items:center;text-align:center;padding:16px;
+  background:radial-gradient(118% 100% at 32% 18%, #FFFDF8 0%, #F2EBDE 46%, #E1D7C4 100%);
+  border:1px solid #C7BBA6;
+  box-shadow:inset 0 0 44px rgba(27,25,22,.15), 0 10px 26px rgba(27,25,22,.10);
+}
+.mirror::after{
+  content:"";position:absolute;inset:0;border-radius:50%;pointer-events:none;
+  background:linear-gradient(120deg, rgba(255,255,255,.9) 0%, rgba(255,255,255,0) 44%);
+  opacity:.75;
+}
+.mirror-in{position:relative;z-index:2}
+.mirror-pre{font-size:9.5px;letter-spacing:.28em;color:var(--ink3);margin-bottom:8px}
+.mirror-name{font-family:var(--serif);font-weight:900;font-size:19px;letter-spacing:.08em;line-height:1.35}
+.mirror-note{font-size:11px;line-height:1.75;color:var(--ink2);margin-top:8px}
+.persona{text-align:center;margin:0 0 24px}
+.p-code{
+  font-family:var(--serif);font-weight:900;
+  font-size:clamp(36px,11vw,54px);line-height:1;letter-spacing:.02em;
+  display:block;
+}
+.p-name{
+  display:block;margin-top:10px;
+  font-size:clamp(17px,4.6vw,21px);font-weight:700;letter-spacing:.18em;color:var(--red);
+}
+.p-tag{
+  display:block;margin-top:14px;font-size:13.5px;line-height:1.85;color:var(--ink2);
+  max-width:22em;margin-left:auto;margin-right:auto;
+}
+.quote{
+  font-family:var(--serif);font-weight:900;
+  font-size:clamp(21px,5.9vw,28px);line-height:1.6;
+  padding:23px 20px;margin:0 0 10px;
+  background:#FFFCF6;border-left:4px solid var(--red);
+  box-shadow:var(--shadow);
+}
+.quote::before{content:"“";color:var(--red);margin-right:2px}
+.quote::after{content:"”";color:var(--red);margin-left:2px}
+.shot-hint{font-size:11px;color:var(--ink3);letter-spacing:.1em;text-align:right;margin:0 0 30px}
+.block{margin:0 0 26px}
+.block-title{
+  font-size:11px;font-weight:700;letter-spacing:.24em;color:var(--ink3);
+  margin:0 0 11px;display:flex;align-items:center;gap:9px;
+}
+.block-title::after{content:"";flex:1;height:1px;background:var(--line)}
+.body-text{font-size:15px;line-height:2.05;color:var(--ink2);margin:0}
+.tip{
+  background:#EDF2EC;border:1px solid #CBD7CD;
+  padding:15px 17px 16px;margin:0 0 30px;
+  font-size:14px;line-height:1.95;color:#324E3E;
+  transform:rotate(-.5deg);
+  box-shadow:2px 2px 0 rgba(61,91,76,.12);
+}
+.tip-tag{
+  display:inline-block;font-size:10px;font-weight:700;letter-spacing:.2em;
+  color:#fff;background:var(--green);padding:3px 7px;margin-bottom:8px;
+}
+.bars{display:grid;gap:10px;margin:0 0 30px}
+.bar-row{
+  display:grid;grid-template-columns:92px 1fr 34px;gap:10px;align-items:center;
+  font-size:12px;color:var(--ink2);
+}
+.bar-track{height:7px;background:#E7DFD0;border-radius:99px;overflow:hidden}
+.bar-fill{height:100%;width:0;background:#C4BAA8;border-radius:99px;transition:width .9s cubic-bezier(.4,0,.2,1)}
+.bar-row.top{color:var(--ink);font-weight:700}
+.bar-row.top .bar-fill{background:var(--red)}
+.bar-num{text-align:right;font-variant-numeric:tabular-nums;color:var(--ink3);font-size:11.5px}
+.bar-row.top .bar-num{color:var(--red)}
+.actions{display:grid;gap:10px;margin:0 0 8px}
+.btn{
+  width:100%;padding:16px;border-radius:3px;cursor:pointer;
+  font-size:15px;font-weight:700;letter-spacing:.08em;transition:.15s;
+}
+.btn-dark{background:var(--ink);color:#F7F3EA;border:1.5px solid var(--ink);box-shadow:4px 4px 0 rgba(194,69,46,.7)}
+.btn-dark:active{transform:translate(2px,2px);box-shadow:2px 2px 0 rgba(194,69,46,.7)}
+.btn-ghost{background:transparent;color:var(--ink);border:1.5px solid var(--line)}
+.btn-ghost:hover{border-color:var(--ink)}
+.cert-seal{
+  text-align:center;margin:26px 0 0;
+}
+.cert-seal span{
+  display:inline-block;padding:7px 11px;
+  border:2px solid rgba(194,69,46,.8);border-radius:2px;
+  color:rgba(194,69,46,.9);font-size:11px;font-weight:700;letter-spacing:.26em;
+  transform:rotate(-6deg);
+}
+
+/* ===== 底部声明 ===== */
+.disclaim{
+  position:fixed;left:0;right:0;bottom:0;z-index:60;
+  padding:11px 18px calc(11px + env(safe-area-inset-bottom));
+  text-align:center;font-size:11px;letter-spacing:.06em;color:#9C9285;
+  background:rgba(243,238,227,.93);
+  -webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);
+  border-top:1px solid rgba(27,25,22,.08);
+}
+.toast{
+  position:fixed;left:50%;bottom:86px;transform:translate(-50%,10px);
+  background:rgba(27,25,22,.94);color:#F5F1E7;
+  padding:10px 16px;border-radius:3px;font-size:12.5px;letter-spacing:.05em;
+  opacity:0;pointer-events:none;transition:.25s;z-index:90;
+}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+@media(max-width:400px){
+  .ring{right:-90px;top:6px}
+}
+@media(min-width:700px){
+  .wrap{padding-top:34px}
+  .opt{padding:18px 18px}
+}
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <span class="brand">DBIT</span>
+  <span class="brand-sub">打工人发疯人格测试</span>
+</div>
+
+<!-- ================= 封面 ================= -->
+<section id="screenIntro" class="screen">
+  <div class="wrap cover">
+    <div class="issue"><span>打工人内部流通版</span><span>NO. 001</span></div>
+    <div class="ring"></div>
+    <div class="ring-tag">照妖镜 · 请对号入座</div>
+    <h1 class="hero">DBIT</h1>
+    <p class="hero-sub">打工人发疯人格测试</p>
+    <div class="mirror-line">文学人物照妖镜</div>
+    <p class="hero-desc">不是 MBTI，也不是心理学。就是一面镜子，照出你打工到现在，人格剩下的是什么形状。</p>
+    <div class="meta">
+      <span><b>20</b> 道题</span><span class="dot">·</span>
+      <span><b>3</b> 个选项</span><span class="dot">·</span>
+      <span><b>2</b> 分钟</span><span class="dot">·</span>
+      <span>不注册 · 不收集 · 不分析你</span>
+    </div>
+    <button class="start-btn" id="startBtn">开始发疯 <span>→</span></button>
+    <p class="sub-hint">选“最像你”的那一个，别选“应该是”的那一个。</p>
+    <span class="seal">纯属娱乐</span>
+    <div class="cover-foot">
+      <span>DBIT / Dǎ Gōng Bā Identity Test</span>
+      <span>请勿在工位上对号入座</span>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 答题 ================= -->
+<section id="screenQuiz" class="screen hidden">
+  <div class="wrap">
+    <div class="quiz-head">
+      <button class="back" id="backBtn" aria-label="上一题">←</button>
+      <div class="progress"><i id="bar"></i></div>
+      <span class="counter" id="counter">1 / 20</span>
+    </div>
+    <div class="qnum" id="qnum">Q.01</div>
+    <h2 class="qtext" id="qtext"></h2>
+    <div class="opts" id="opts"></div>
+    <p class="q-note">没有正确答案，只有你此刻的默认反应。</p>
+  </div>
+</section>
+
+<!-- ================= 过渡 ================= -->
+<div id="loading" class="loading hidden">
+  <div class="load-inner">
+    <div class="load-ring"></div>
+    <p class="load-text" id="loadText">正在把您放进照妖镜…</p>
+    <p class="load-sub">请勿眨眼</p>
+  </div>
+</div>
+
+<!-- ================= 结果 ================= -->
+<section id="screenResult" class="screen hidden">
+  <div class="wrap">
+    <div class="res-head">
+      <span class="res-label">照妖镜鉴定结果</span>
+      <span class="res-no" id="resNo">NO. 000</span>
+    </div>
+    <div class="mirror">
+      <div class="mirror-in">
+        <div class="mirror-pre">镜 中 是</div>
+        <div class="mirror-name" id="mName"></div>
+        <div class="mirror-note" id="mNote"></div>
+      </div>
+    </div>
+    <div class="persona">
+      <span class="p-code" id="pCode"></span>
+      <span class="p-name" id="pName"></span>
+      <span class="p-tag" id="pTag"></span>
+    </div>
+    <div class="quote" id="pQuote"></div>
+    <p class="shot-hint">↑ 截图这一屏就够了</p>
+    <div class="block">
+      <div class="block-title">扎心解读</div>
+      <p class="body-text" id="pText"></p>
+    </div>
+    <div class="tip">
+      <div class="tip-tag">友情提示</div>
+      <div id="pTip"></div>
+    </div>
+    <div class="block">
+      <div class="block-title">你的成分</div>
+      <div class="bars" id="bars"></div>
+    </div>
+    <div class="actions">
+      <button class="btn btn-dark" id="copyBtn">复制我的嘴替金句</button>
+      <button class="btn btn-ghost" id="againBtn">再测一次（可能是别的人格）</button>
+    </div>
+    <div class="cert-seal"><span>DBIT 认证</span></div>
+  </div>
+</section>
+
+<div class="toast" id="toast">已复制</div>
+<footer class="disclaim">本测试纯属娱乐，无科学依据，别拿它当诊断。</footer>
+
+<script>
+/* ========== 人格库 ========== */
+const P = {
+  atm: {
+    code: 'ATM-er',
+    name: '人形提款机',
+    mirror: '田螺姑娘',
+    mirrorNote: '你不在家的时候，活都被她干完了。',
+    tag: '你的时间、金钱、耐心，全部支持无密码取款。',
+    quote: '我不是脾气好，我是根本不会拒绝。',
+    text: '你的“没事”“我来吧”“不麻烦”全是自动回复。别人一句“在吗”，你已经把三件事办完了。你把被需要当成被爱，把透支当成亲密。你嘴上说不需要回报，其实是从来不敢开口要。等到半夜你终于烦了，也只敢自己生一会儿气，第二天照样笑着说“没问题”。你不是没有边界，你是把边界画在了别人身上。',
+    tip: '下次有人问“你能帮我个忙吗”，先回一句“我看看”。三秒钟之后你会发现，天没塌。'
+  },
+  ohno: {
+    code: 'OH-NO',
+    name: '人',
+    mirror: '哈姆雷特',
+    mirrorNote: 'To be or not to be，他纠结了五幕，最后所有人都死了。',
+    tag: '人生九成时间在预演灾难，剩下一成在灾难里说“我就知道”。',
+    quote: '我不是想太多，我是提前把所有坏事都经历了一遍。',
+    text: '领导一句“在吗”，你已经脑补完了裁员、搬家、回老家开奶茶店的全过程。你擅长在事情发生前先焦虑三遍，发生后再复盘五遍。你的口头禅是“完了”，虽然百分之九十的时候并没有完。别人说你敏感多虑，其实你只是比别人早三秒看见了所有可能，然后就再也停不下来。',
+    tip: '焦虑的时候问自己：这件事明天会死人吗？不会的话，先去吃个饭再想。'
+  },
+  oblo: {
+    code: 'OBLO',
+    name: '摆烂仙人',
+    mirror: '奥勃洛摩夫',
+    mirrorNote: '俄国文学史上最有名的一张床。',
+    tag: '不是不想努力，是努力这件事跟我八字不合。',
+    quote: '我不是躺平，我是在给这个世界降速。',
+    text: '你有一百个计划，全在备忘录里躺着，最长的一个已经躺了两年。你能在床上完成喝水、吃饭、上班、社交的全部流程，还能顺便说服自己这叫“松弛感”。你不是没有上进心，你只是太清楚上进之后会发生什么——更多的事、更多的人、更多的“再帮个忙”。所以你选择不动，安静地在这个加速的世界里当一块石头。',
+    tip: '今天先起来喝口水。不为梦想，就为了别憋着。'
+  },
+  kong: {
+    code: 'KONG-YI',
+    name: '脆皮嘴硬王',
+    mirror: '孔乙己',
+    mirrorNote: '窃书不能算偷，我没事不能算难过。',
+    tag: '嘴上说没事，心里已经在开追悼会了。',
+    quote: '我说“随便”的时候，其实已经有一百个要求。',
+    text: '被伤到的时候，你的第一反应是笑，说“没关系”，然后把这句话嚼一整个晚上。你嘴上比谁都硬，“我不需要”“我一个人挺好”，但手机一响你还是第一个去看。你用嘴硬换了一点体面，代价是所有人都以为你真的没事。你不是不想被安慰，你是怕一开口就收不住。',
+    tip: '试着说一次“我有点难受”。不用全说，三个字也行。'
+  },
+  daiyu: {
+    code: 'DAI-YU',
+    name: '人形温度计',
+    mirror: '林黛玉',
+    mirrorNote: '我不过是草木之人，你们却都当我是玻璃。',
+    tag: '别人皱一下眉，你就开始检讨自己。',
+    quote: '我不是敏感，我是这屋里唯一在认真感受的人。',
+    text: '你能从一句“嗯”里听出三种情绪，从群里少一个表情看出关系变了。你共情了所有人，顺手把所有人的情绪都背回了家。你记得别人说过的每一句话，包括那句无心的“你怎么这么安静”。你不是玻璃心，你是接收器开得太大了，全世界的声音都进来了，却没有一个出口。',
+    tip: '今天允许自己迟钝一次。有人不高兴，可能是他饿了，不一定是你哪里错了。'
+  },
+  kuang: {
+    code: 'KUANG',
+    name: '内耗永动机',
+    mirror: '狂人',
+    mirrorNote: '总觉得所有人都在针对我，虽然也确实有一点。',
+    tag: '一件事结束在昨天，复盘会开到明年。',
+    quote: '我不是想不通，我是在同一个问题上来回走了一百遍。',
+    text: '你会在洗澡时突然“啊”一声，因为想起了三年前的一句蠢话。发出去的消息你会反复读十遍，检查有没有冒犯谁。你把“准备充分”当成盔甲，可盔甲太重，走路都费劲。你的脑子是一间二十四小时营业的会议室，参会的人只有你一个，而且会永远开不完。',
+    tip: '给自己设个闹钟：这件事只准想十分钟。闹钟响就换台。'
+  },
+  juwai: {
+    code: 'JU-WAI',
+    name: '一次性社交电池',
+    mirror: '默尔索',
+    mirrorNote: '今天太阳很大，我什么感觉都没有。',
+    tag: '我很喜欢你们，但请在我看不见的地方喜欢我。',
+    quote: '我不是冷漠，我是在省电。',
+    text: '你的社交电量是租赁制的，一格一格地用，用完自动关机。你能在聚会上笑得很好，回家路上就想把脸摘下来。你不是讨厌人，你是讨厌维持。群里 99+ 你一条没回，然后在深夜把每个人的话都看完了。你的喜欢很安静，安静到别人以为你不喜欢。',
+    tip: '不用解释为什么不去。回一句“这次不去啦”，比硬撑着到场更体面。'
+  }
+};
+const KEYS = ['atm','ohno','oblo','kong','daiyu','kuang','juwai'];
+
+/* ========== 题库 ========== */
+const QUIZ = [
+  {
+    q: '闹钟响到第四遍，你的手在干什么？',
+    opts: [
+      { t: '已经在群里发“我马上到”，人还在被窝里', m: 'ohno', s: 'oblo' },
+      { t: '把闹钟改名成“再睡五分钟就辞职”，然后真的又睡了五分钟', m: 'oblo', s: 'ohno' },
+      { t: '第一件事是问同事“要不要帮你带早饭”，钱我转你', m: 'atm', s: 'ohno' }
+    ]
+  },
+  {
+    q: '领导在群里 @ 你一句“在吗”，你第一秒的反应？',
+    opts: [
+      { t: '装没看见，先把要回的话在脑子里演练三遍，再发出去', m: 'kong', s: 'atm' },
+      { t: '往上翻半小时聊天记录，确认自己没做错什么', m: 'kuang', s: 'kong' },
+      { t: '立刻回“在的老板”，顺手附上三个方案供他挑', m: 'atm', s: 'kong' }
+    ]
+  },
+  {
+    q: '同事把锅甩到你身上，你？',
+    opts: [
+      { t: '笑着说“没事没事”，晚上回家在心里回怼了四十七遍', m: 'kong', s: 'atm' },
+      { t: '当场“好的我看看”，然后真的做完了，还做得挺好', m: 'atm', s: 'kong' },
+      { t: '平静地说“哦，那我不管”，然后真的不管', m: 'juwai', s: 'kong' }
+    ]
+  },
+  {
+    q: '周末朋友约你出门，你的内心戏是？',
+    opts: [
+      { t: '出门前已经在算今天要花多少钱、几点能回家', m: 'ohno', s: 'juwai' },
+      { t: '答应了，然后从周五晚上开始焦虑怎么拒绝', m: 'ohno', s: 'atm' },
+      { t: '答应了，还顺手把单买了', m: 'atm', s: 'juwai' }
+    ]
+  },
+  {
+    q: '手机电量剩 3%，你会先？',
+    opts: [
+      { t: '用最后 3% 看一眼有没有人找你', m: 'daiyu', s: 'ohno' },
+      { t: '找插座，找不到就开始慌，脑子里演完失联一小时', m: 'ohno', s: 'daiyu' },
+      { t: '关机，反正也没人找我', m: 'juwai', s: 'daiyu' }
+    ]
+  },
+  {
+    q: '凌晨两点，你在干嘛？',
+    opts: [
+      { t: '躺在床上回想八年前那句说错的话', m: 'kuang', s: 'oblo' },
+      { t: '刷手机刷到眼睛疼，就是不肯闭眼', m: 'oblo', s: 'kuang' },
+      { t: '在帮朋友改简历，他明天要面试', m: 'atm', s: 'oblo' }
+    ]
+  },
+  {
+    q: '被人夸“你人真好”，你怎么回？',
+    opts: [
+      { t: '“没有没有，应该的”，然后继续被使唤', m: 'atm', s: 'daiyu' },
+      { t: '“嗯，我知道”，心里想的是你根本不懂我', m: 'daiyu', s: 'kuang' },
+      { t: '“你别夸我，一夸我就要开始复盘了”', m: 'kuang', s: 'atm' }
+    ]
+  },
+  {
+    q: '群里 99+ 条消息，你？',
+    opts: [
+      { t: '一条条看完，脑内给每个人都做了备注', m: 'kuang', s: 'kong' },
+      { t: '全部标已读，假装没看见，反正跟我没关系', m: 'juwai', s: 'kuang' },
+      { t: '先回一句“哈哈哈哈”，然后才慢慢往上爬楼', m: 'kong', s: 'juwai' }
+    ]
+  },
+  {
+    q: '开会的时候，你在？',
+    opts: [
+      { t: '疯狂记笔记，本子上写的是“我想下班”', m: 'kong', s: 'juwai' },
+      { t: '全程点头，脑子里想“这跟我有什么关系”', m: 'juwai', s: 'ohno' },
+      { t: '边听边在心里把会议纪要写完，还排了待办', m: 'ohno', s: 'kong' }
+    ]
+  },
+  {
+    q: '有人在面前哭了，你的第一反应？',
+    opts: [
+      { t: '立刻递纸巾倒水，陪着一起掉眼泪', m: 'daiyu', s: 'ohno' },
+      { t: '“你别哭啊，是不是我哪里做错了”', m: 'ohno', s: 'daiyu' },
+      { t: '站在原地，脑子飞速运转“人类这时候通常怎么做”', m: 'juwai', s: 'daiyu' }
+    ]
+  },
+  {
+    q: '你的钱都花在哪了？',
+    opts: [
+      { t: '请客、随礼、帮人垫付、给朋友买生日礼物', m: 'atm', s: 'daiyu' },
+      { t: '买了八个没拆封的快递盒，治愈一下', m: 'daiyu', s: 'oblo' },
+      { t: '存起来了，但也没想好要干嘛', m: 'oblo', s: 'atm' }
+    ]
+  },
+  {
+    q: '一件小事搞砸了，你会记多久？',
+    opts: [
+      { t: '三个月，并且洗澡时会突然“啊——”一声', m: 'kuang', s: 'daiyu' },
+      { t: '三天，然后心安理得地搞砸下一件', m: 'oblo', s: 'kuang' },
+      { t: '十年，现在还能背出当时的每一句', m: 'daiyu', s: 'kuang' }
+    ]
+  },
+  {
+    q: '你的社交电量显示？',
+    opts: [
+      { t: '出门一趟，回家要躺两天才能开机', m: 'juwai', s: 'kong' },
+      { t: '表面满格，谁来都能聊，聊完自己累成狗', m: 'kong', s: 'ohno' },
+      { t: '一直显示 20%，永远在找充电口', m: 'ohno', s: 'juwai' }
+    ]
+  },
+  {
+    q: '被问“你怎么还不谈恋爱”，你说？',
+    opts: [
+      { t: '“我这样的人，谁要啊”（笑着说，心里在流血）', m: 'daiyu', s: 'juwai' },
+      { t: '“在等一个能接受我一整天不说话的人”', m: 'juwai', s: 'kong' },
+      { t: '“谈啊，我天天跟自己谈”', m: 'kong', s: 'daiyu' }
+    ]
+  },
+  {
+    q: '你最大的成就感来自？',
+    opts: [
+      { t: '今天成功在床上躺了十二个小时，而且不愧疚', m: 'oblo', s: 'kuang' },
+      { t: '把一个纠结了三天的问题想通了（然后开始纠结新的）', m: 'kuang', s: 'atm' },
+      { t: '帮别人把事办了，虽然对方连句谢谢都忘了', m: 'atm', s: 'oblo' }
+    ]
+  },
+  {
+    q: '你删了又发、发了又删的是？',
+    opts: [
+      { t: '朋友圈。发之前想了三遍别人会怎么想', m: 'ohno', s: 'kong' },
+      { t: '给某个人的消息。打了两百字，最后只发了“在吗”', m: 'daiyu', s: 'ohno' },
+      { t: '什么都没删。发出去就后悔，但我就是不删', m: 'kong', s: 'daiyu' }
+    ]
+  },
+  {
+    q: '你的一天，从什么时候开始算？',
+    opts: [
+      { t: '从“完了，我又起晚了”开始', m: 'ohno', s: 'oblo' },
+      { t: '从晚上关上门那一刻开始，白天都是替别人活的', m: 'oblo', s: 'juwai' },
+      { t: '从终于一个人待着开始', m: 'juwai', s: 'oblo' }
+    ]
+  },
+  {
+    q: '有人说你“太敏感了”，你？',
+    opts: [
+      { t: '“我没有啊”，然后为这句话难受一晚上', m: 'daiyu', s: 'kong' },
+      { t: '“对，我就是，怎么了”', m: 'kong', s: 'kuang' },
+      { t: '回家复盘这句话的六种含义', m: 'kuang', s: 'daiyu' }
+    ]
+  },
+  {
+    q: '如果明天不用上班，你会？',
+    opts: [
+      { t: '上午补觉，下午补觉，晚上补觉', m: 'oblo', s: 'juwai' },
+      { t: '谁都不见，一个人待着，感觉自己终于活了', m: 'juwai', s: 'oblo' },
+      { t: '计划出门，做了一整天攻略，最后在家焦虑一天', m: 'ohno', s: 'oblo' }
+    ]
+  },
+  {
+    q: '你相册里最多的是？',
+    opts: [
+      { t: '截图：聊天记录、待办清单、别人说过的话', m: 'kuang', s: 'daiyu' },
+      { t: '天空、猫、路边的树，拍完自己看', m: 'juwai', s: 'atm' },
+      { t: '帮别人拍的照片，自己几乎没有出镜', m: 'atm', s: 'juwai' }
+    ]
+  }
+];
+
+/* ========== 逻辑 ========== */
+const $ = (id) => document.getElementById(id);
+let answers = [];
+let idx = 0;
+let locked = false;
+
+function startQuiz() {
+  answers = [];
+  idx = 0;
+  $('screenIntro').classList.add('hidden');
+  $('screenResult').classList.add('hidden');
+  $('screenQuiz').classList.remove('hidden');
+  window.scrollTo(0, 0);
+  renderQuestion();
+}
+
+function renderQuestion() {
+  const item = QUIZ[idx];
+  $('qnum').textContent = 'Q.' + String(idx + 1).padStart(2, '0');
+  $('qtext').textContent = item.q;
+  $('counter').textContent = (idx + 1) + ' / ' + QUIZ.length;
+  $('bar').style.width = ((idx + 1) / QUIZ.length * 100) + '%';
+  $('backBtn').disabled = idx === 0;
+
+  const box = $('opts');
+  box.innerHTML = '';
+  const letters = ['A', 'B', 'C'];
+  item.opts.forEach((o, i) => {
+    const btn = document.createElement('button');
+    btn.className = 'opt' + (answers[idx] === i ? ' is-pick' : '');
+    btn.type = 'button';
+    const k = document.createElement('span');
+    k.className = 'k';
+    k.textContent = letters[i];
+    const t = document.createElement('span');
+    t.textContent = o.t;
+    btn.appendChild(k);
+    btn.appendChild(t);
+    btn.addEventListener('click', () => choose(i));
+    box.appendChild(btn);
+  });
+}
+
+function choose(i) {
+  if (locked) return;
+  locked = true;
+  answers[idx] = i;
+
+  const nodes = $('opts').querySelectorAll('.opt');
+  nodes.forEach((n, j) => n.classList.toggle('is-pick', j === i));
+
+  setTimeout(() => {
+    locked = false;
+    if (idx < QUIZ.length - 1) {
+      idx++;
+      renderQuestion();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    } else {
+      finish();
+    }
+  }, 300);
+}
+
+function back() {
+  if (idx === 0) return;
+  idx--;
+  renderQuestion();
+}
+
+function finish() {
+  $('screenQuiz').classList.add('hidden');
+  const load = $('loading');
+  load.classList.remove('hidden');
+  const phrases = [
+    '正在把您放进照妖镜…',
+    '正在读取您的症状…',
+    '正在和文学人物比对…',
+    '正在擦镜子（有指纹）…'
+  ];
+  $('loadText').textContent = phrases[Math.floor(Math.random() * phrases.length)];
+
+  setTimeout(() => {
+    load.classList.add('hidden');
+    renderResult();
+  }, 1200);
+}
+
+function renderResult() {
+  const scores = {};
+  KEYS.forEach(k => scores[k] = 0);
+  answers.forEach((a, qi) => {
+    const o = QUIZ[qi].opts[a];
+    if (!o) return;
+    scores[o.m] += 3;
+    scores[o.s] += 1;
+  });
+
+  const total = KEYS.reduce((s, k) => s + scores[k], 0) || 1;
+  const order = KEYS.slice().sort((a, b) => scores[b] - scores[a]);
+  const topKey = order[0];
+  const top = P[topKey];
+
+  // 百分比取整并补齐到 100
+  const pct = {};
+  KEYS.forEach(k => pct[k] = Math.round(scores[k] / total * 100));
+  let sum = KEYS.reduce((s, k) => s + pct[k], 0);
+  pct[order[0]] += (100 - sum);
+
+  $('resNo').textContent = 'NO. ' + String(Math.floor(Math.random() * 899) + 100);
+  $('mName').textContent = top.mirror;
+  $('mNote').textContent = top.mirrorNote;
+  $('pCode').textContent = top.code;
+  $('pName').textContent = top.name;
+  $('pTag').textContent = top.tag;
+  $('pQuote').textContent = top.quote;
+  $('pText').textContent = top.text;
+  $('pTip').textContent = top.tip;
+
+  const bars = $('bars');
+  bars.innerHTML = '';
+  order.forEach((k) => {
+    const row = document.createElement('div');
+    row.className = 'bar-row' + (k === topKey ? ' top' : '');
+
+    const label = document.createElement('span');
+    label.textContent = P[k].code;
+
+    const track = document.createElement('div');
+    track.className = 'bar-track';
+    const fill = document.createElement('div');
+    fill.className = 'bar-fill';
+    track.appendChild(fill);
+
+    const num = document.createElement('span');
+    num.className = 'bar-num';
+    num.textContent = pct[k] + '%';
+
+    row.appendChild(label);
+    row.appendChild(track);
+    row.appendChild(num);
+    bars.appendChild(row);
+
+    setTimeout(() => { fill.style.width = pct[k] + '%'; }, 80);
+  });
+
+  $('screenResult').classList.remove('hidden');
+  window.scrollTo({ top: 0, behavior: 'auto' });
+  window.__lastResult = top;
+}
+
+async function copyResult() {
+  const t = window.__lastResult;
+  if (!t) return;
+  const text = 'DBIT 照妖镜把我照成了「' + t.code + '·' + t.name + '」\n' + t.quote + '\n（本测试纯属娱乐，无科学依据。）';
+  try {
+    await navigator.clipboard.writeText(text);
+    toast('已复制，去粘贴吧');
+  } catch (e) {
+    const ta = document.createElement('textarea');
+    ta.value = text;
+    ta.style.position = 'fixed';
+    ta.style.opacity = '0';
+    document.body.appendChild(ta);
+    ta.select();
+    try { document.execCommand('copy'); toast('已复制，去粘贴吧'); }
+    catch (err) { toast('复制失败，手动选中吧'); }
+    document.body.removeChild(ta);
+  }
+}
+
+let toastTimer = null;
+function toast(msg) {
+  const el = $('toast');
+  el.textContent = msg;
+  el.classList.add('on');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => el.classList.remove('on'), 1800);
+}
+
+/* ========== 绑定 ========== */
+$('startBtn').addEventListener('click', startQuiz);
+$('backBtn').addEventListener('click', back);
+$('copyBtn').addEventListener('click', copyResult);
+$('againBtn').addEventListener('click', startQuiz);
+
+document.addEventListener('keydown', (e) => {
+  if ($('screenIntro').classList.contains('hidden')) return;
+  if (e.key === 'Enter' || e.key === ' ') startQuiz();
+});
+</script>
+</body>
+</html>
